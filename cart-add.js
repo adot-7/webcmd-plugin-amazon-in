@@ -71,7 +71,7 @@ cli({
     await page.evaluate(`
       (() => document.querySelector('#add-to-cart-button')?.click())()
     `);
-    await page.sleep(2500);
+    await page.sleep(2.5);
     const confirmed = await page.evaluate(`
       (() => ({
         url: location.href,
