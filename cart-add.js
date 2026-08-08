@@ -68,8 +68,10 @@ cli({
       }))()
     `);
     if (!selected.asin || !selected.title) throw new CommandExecutionError('Amazon product selection could not be verified');
-    await page.click('#add-to-cart-button');
-    await page.sleep(2000);
+    await page.evaluate(`
+      (() => document.querySelector('#add-to-cart-button')?.click())()
+    `);
+    await page.sleep(2500);
     const confirmed = await page.evaluate(`
       (() => ({
         url: location.href,
